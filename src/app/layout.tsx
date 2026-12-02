@@ -25,9 +25,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio.sithachad.site"),
   alternates: { canonical: "/" },
-  title: "Sithachad Krachaisri | Business Analyst & Full-Stack Developer",
+  title: "Sithachad Krachaisri | Business Analyst & Developer",
   description:
-    "Portfolio of Sithachad Krachaisri — Versatile Full-Stack Developer and Business Analyst experienced in end-to-end web development, database optimization, and UX/UI design.",
+    "Portfolio of Sithachad Krachaisri, a Full-Stack Developer and Business Analyst in web development, database optimization, and UX/UI design.",
   keywords: [
     "Sithachad Krachaisri",
     "Full-Stack Developer",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Sithachad Krachaisri" }],
   openGraph: {
-    title: "Sithachad Krachaisri | Business Analyst & Full-Stack Developer",
+    title: "Sithachad Krachaisri | Business Analyst & Developer",
     description:
       "Versatile Full-Stack Developer and Business Analyst with experience in Next.js, NestJS, Laravel, and UX/UI Design.",
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sithachad Krachaisri | Business Analyst & Full-Stack Developer",
+    title: "Sithachad Krachaisri | Business Analyst & Developer",
     description:
       "Versatile Full-Stack Developer and Business Analyst with experience in Next.js, NestJS, Laravel, and UX/UI Design.",
   },
