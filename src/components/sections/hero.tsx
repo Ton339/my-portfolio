@@ -74,10 +74,10 @@ export function HeroSection() {
           <div className="order-4 mt-10 max-w-[19rem] md:mt-0 md:absolute md:bottom-16 md:left-6 md:z-20 md:max-w-[11rem] lg:left-12 lg:max-w-[14rem] xl:max-w-[19rem]">
             <p className="font-mono text-sm text-muted-foreground">Hi, I&apos;m</p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight">
-              <span className="gradient-text">Sithachad</span>
+              <span className="gradient-text">Sithachad Krachaisri</span>
             </h1>
             <p className="mb-4 text-base text-muted-foreground">
-              สิษฐเชษฐ์ กระจายศรี
+              <span lang="th">สิษฐเชษฐ์ กระจายศรี</span>
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground md:text-xs xl:text-sm">
               Versatile Full-Stack Developer and Business Analyst experienced in
