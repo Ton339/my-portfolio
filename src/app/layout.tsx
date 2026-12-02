@@ -61,6 +61,8 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://portfolio.sithachad.site/#person",
       name: "Sithachad Krachaisri",
+      alternateName: "สิษฐเชษฐ์ กระจายศรี",
+      image: "https://portfolio.sithachad.site/portrait.webp",
       url: "https://portfolio.sithachad.site",
       jobTitle: "Business Analyst & Full-Stack Developer",
       sameAs: [
