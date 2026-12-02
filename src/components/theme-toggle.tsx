@@ -28,7 +28,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
     >
       {theme === "dark" ? (
-        <Sun className="h-4 w-4 text-yellow-400 transition-transform hover:rotate-45" />
+        <Sun className="h-4 w-4 text-muted-foreground" />
       ) : (
         <Moon className="h-4 w-4 text-accent-blue transition-transform hover:-rotate-12" />
       )}
