@@ -17,10 +17,10 @@ export function FadeIn({
   className,
 }: FadeInProps) {
   const directionMap = {
-    up: { y: 40, x: 0 },
-    down: { y: -40, x: 0 },
-    left: { y: 0, x: 40 },
-    right: { y: 0, x: -40 },
+    up: { y: 16, x: 0 },
+    down: { y: -16, x: 0 },
+    left: { y: 0, x: 16 },
+    right: { y: 0, x: -16 },
   };
 
   return (

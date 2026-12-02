@@ -8,10 +8,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -41,7 +41,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow,padding] duration-300",
         scrolled
           ? "bg-background/80 backdrop-blur-xl shadow-sm border-b border-border/50 py-3"
           : "bg-background/60 backdrop-blur-md py-5"
@@ -70,7 +70,14 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
-          <div className="ml-2">
+          <Button
+            nativeButton={false}
+            render={<a href="mailto:sithachad.krachaisri@gmail.com" />}
+            className="ml-3 bg-gradient-to-r from-accent-blue to-accent-violet text-white hover:opacity-90"
+          >
+            Email me
+          </Button>
+          <div className="ml-1">
             <ThemeToggle />
           </div>
         </div>
