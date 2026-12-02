@@ -1,14 +1,14 @@
 "use client";
 
 import { Separator } from "@/components/ui/separator";
-import { Mail, Heart } from "lucide-react";
+import { Mail } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
 
 const footerLinks = [
+  { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -26,7 +26,7 @@ export function FooterSection() {
               <span className="text-muted-foreground font-normal">.site</span>
             </a>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1 justify-center sm:justify-start">
-              Built with <Heart className="h-3 w-3 text-red-400 fill-red-400" /> using Next.js & shadcn/ui
+              Built with Next.js and shadcn/ui
             </p>
           </div>
 

@@ -1,9 +1,11 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/spotlight-card";
 import { Badge } from "@/components/ui/badge";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion-wrapper";
-import { GraduationCap, School, Gamepad2, Dice5, Bike, CookingPot } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
+import { User, GraduationCap, School, Gamepad2, Dice5, Bike, CookingPot } from "lucide-react";
 
 const education = [
   {
@@ -27,24 +29,21 @@ const education = [
 ];
 
 const funFacts = [
-  { icon: Gamepad2, label: "Monster Hunter Rise", color: "text-red-400" },
-  { icon: Dice5, label: "Dungeons & Dragons", color: "text-purple-400" },
-  { icon: Bike, label: "Motorcycles", color: "text-blue-400" },
-  { icon: CookingPot, label: "Cooking", color: "text-orange-400" },
+  { icon: Gamepad2, label: "Monster Hunter Rise" },
+  { icon: Dice5, label: "Dungeons & Dragons" },
+  { icon: Bike, label: "Motorcycles" },
+  { icon: CookingPot, label: "Cooking" },
 ];
 
 export function AboutSection() {
   return (
     <section id="about" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-6">
-        <FadeIn>
-          <div className="flex items-center gap-3 mb-12">
-            <div className="h-px flex-1 max-w-12 bg-accent-blue" />
-            <h2 className="text-3xl sm:text-4xl font-bold">
-              About <span className="gradient-text">Me</span>
-            </h2>
-          </div>
-        </FadeIn>
+        <SectionHeading
+          icon={User}
+          title="About Me"
+          description="Software Engineering student working between business analysis and development"
+        />
 
         <div className="grid lg:grid-cols-5 gap-10">
           {/* Bio */}
@@ -75,16 +74,16 @@ export function AboutSection() {
             <FadeIn delay={0.3}>
               <div className="pt-4">
                 <p className="text-sm font-medium text-muted-foreground mb-3">
-                  When I&apos;m not coding, you can find me:
+                  Outside of code
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {funFacts.map((fact) => (
                     <Badge
                       key={fact.label}
                       variant="secondary"
-                      className="px-3 py-1.5 text-sm gap-1.5 hover:scale-105 transition-transform cursor-default"
+                      className="px-3 py-1.5 text-sm gap-1.5 cursor-default"
                     >
-                      <fact.icon className={`h-3.5 w-3.5 ${fact.color}`} />
+                      <fact.icon className={"h-3.5 w-3.5 text-muted-foreground"} />
                       {fact.label}
                     </Badge>
                   ))}
@@ -98,7 +97,7 @@ export function AboutSection() {
             <StaggerContainer className="space-y-4">
               {education.map((edu) => (
                 <StaggerItem key={edu.school}>
-                  <Card className="glass border-0 hover:glow transition-all duration-300">
+                  <SpotlightCard>
                     <CardContent className="p-5">
                       <div className="flex items-start gap-3">
                         <div className="p-2 rounded-lg bg-accent-blue/10 text-accent-blue shrink-0 mt-0.5">
@@ -131,12 +130,13 @@ export function AboutSection() {
                         </div>
                       </div>
                     </CardContent>
-                  </Card>
+                  </SpotlightCard>
                 </StaggerItem>
               ))}
             </StaggerContainer>
           </div>
         </div>
+
       </div>
     </section>
   );

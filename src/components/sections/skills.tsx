@@ -1,10 +1,11 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion-wrapper";
-import { Code2, MonitorSmartphone, Server, Database, Terminal, Palette } from "lucide-react";
+import { CardContent } from "@/components/ui/card";
+import { SpotlightCard } from "@/components/spotlight-card";
+import { StaggerContainer, StaggerItem } from "@/components/motion-wrapper";
+import { SectionHeading } from "@/components/section-heading";
+import { Layers, Code2, MonitorSmartphone, Server, Database, Terminal, Palette } from "lucide-react";
 
 const skillCategories = [
   {
@@ -81,67 +82,44 @@ export function SkillsSection() {
   return (
     <section id="skills" className="py-24 relative">
       <div className="max-w-6xl mx-auto px-6">
-        <FadeIn>
-          <div className="flex items-center gap-3 mb-12">
-            <div className="h-px flex-1 max-w-12 bg-accent-blue" />
-            <h2 className="text-3xl sm:text-4xl font-bold">
-              Tech <span className="gradient-text">Stack</span>
-            </h2>
-          </div>
-        </FadeIn>
+        <SectionHeading
+          icon={Layers}
+          title="Tech Stack"
+          description="Tools I use across development, data and design"
+        />
 
-        <FadeIn delay={0.2}>
-          <Tabs defaultValue="languages" className="w-full min-h-50">
-            <TabsList variant="line" className="flex flex-wrap h-auto gap-2 bg-transparent p-0 mb-8">
-              {skillCategories.map((cat) => (
-                <TabsTrigger
-                  key={cat.id}
-                  value={cat.id}
-                  className="data-[state=active]:bg-accent-blue/10 data-[state=active]:text-accent-blue data-active:bg-accent-blue/10 data-active:text-accent-blue data-active:border-transparent data-active:shadow-none dark:data-active:border-transparent dark:data-active:bg-accent-blue/10 rounded-full px-2 py-2 text-sm transition-all border-transparent flex-none"
-                >
-                  <cat.icon className="w-4 h-4 mr-1.5" />
-                  {cat.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            {skillCategories.map((cat) => (
-              <TabsContent key={cat.id} value={cat.id}>
-                <Card className="glass border-0">
-                  <CardContent className="p-6">
-                    <StaggerContainer className="flex flex-wrap gap-3">
-                      {cat.skills.map((skill) => (
-                        <StaggerItem key={skill.name}>
-                          <Badge
-                            variant="secondary"
-                            className={`${skill.color} px-4 py-2 text-sm font-medium hover:scale-110 transition-transform cursor-default border-0`}
-                          >
-                            {skill.name}
-                          </Badge>
-                        </StaggerItem>
-                      ))}
-                    </StaggerContainer>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            ))}
-          </Tabs>
-        </FadeIn>
-
-        {/* All skills overview grid */}
-        <FadeIn delay={0.4}>
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            {skillCategories.map((cat) => (
-              <Card key={cat.id} className="glass border-0 hover:glow transition-all duration-300">
-                <CardContent className="p-4 text-center">
-                  <p className="text-xs text-muted-foreground mb-2">{cat.label}</p>
-                  <p className="text-2xl font-bold gradient-text">{cat.skills.length}</p>
-                  <p className="text-[10px] text-muted-foreground mt-1">technologies</p>
+        <StaggerContainer className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((cat) => (
+            <StaggerItem key={cat.id} className="h-full">
+              <SpotlightCard className="h-full py-0">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="p-2 rounded-lg bg-accent-blue/10 text-accent-blue shrink-0">
+                      <cat.icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-semibold">{cat.label}</h3>
+                      <p className="text-xs text-muted-foreground">
+                        {cat.skills.length} technologies
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {cat.skills.map((skill) => (
+                      <Badge
+                        key={skill.name}
+                        variant="secondary"
+                        className={`${skill.color} px-3 py-1.5 text-sm font-medium border-0`}
+                      >
+                        {skill.name}
+                      </Badge>
+                    ))}
+                  </div>
                 </CardContent>
-              </Card>
-            ))}
-          </div>
-        </FadeIn>
+              </SpotlightCard>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
       </div>
     </section>
   );
